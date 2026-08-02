@@ -21,6 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from libgen_api_enhanced import LibgenSearch, SearchTopic
 from collections import defaultdict
 from typing import Optional, List
+from flask_cors import CORS
 
 # ── App ───────────────────────────────────────────────────────────────────────
 
@@ -29,6 +30,7 @@ app = FastAPI(
     description="Search books, articles, and resources from LibGen databases.",
     version="1.0.0",
 )
+CORS(app)
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
