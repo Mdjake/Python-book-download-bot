@@ -16,6 +16,7 @@ Endpoints:
 
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.responses import JSONResponse, HTMLResponse
+from fastapi.middleware.cors import CORSMiddleware  # ← ADDED FOR CORS
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from libgen_api_enhanced import LibgenSearch, SearchTopic
@@ -31,10 +32,24 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# ── CORS MIDDLEWARE (FIX FOR VERCEL) ────────────────────────────────────────
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "*",  # Allow all origins (for development)
+        # For production, uncomment and add your Vercel URL:
+        # "https://your-app.vercel.app",
+        # "https://yourdomain.com"
+    ],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],  # Allowed HTTP methods
+    allow_headers=["*"],  # Allowed headers
+)
+
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
-MIRRORS = ["li","gz", "bz", "is"]
+MIRRORS = ["li", "gz", "bz", "is"]
 
 ALL_TOPICS = [
     SearchTopic.LIBGEN,
@@ -571,4 +586,3 @@ def root():
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="127.0.0.1", port=8000)
-
